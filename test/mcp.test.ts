@@ -49,7 +49,7 @@ describe("src/data/mcp-clients.json", () => {
     expect(MCP_CLIENTS.serverName).toBe("jobo-job-search");
     expect(MCP_CLIENTS.servers).toEqual({
       "job-search": { name: "jobo-job-search", url: "https://jobs-mcp.jobo.world/mcp", auth: "oauth" },
-      developer: { name: "jobo-developer", url: "https://dev-mcp.jobo.world/mcp", auth: "api-key" },
+      developer: { name: "jobo-developer", url: "https://dev-mcp.jobo.world/mcp", auth: "either" },
     });
   });
 
@@ -73,13 +73,13 @@ describe("src/data/mcp-clients.json", () => {
     }
   });
 
-  it("never holds an API key: a developer-server entry reads one from the environment or shows a placeholder", () => {
+  it("never holds an API key: an entry that uses one reads it from the environment or shows a placeholder", () => {
     for (const entry of MCP_CLIENTS.clients) {
       expect(JSON.stringify(entry), entry.slug).not.toMatch(/jbe_(live|test)_[A-Za-z0-9]/);
-      if (serverOf(MCP_CLIENTS, entry).auth !== "api-key") continue;
-      expect(entry.oauth, entry.slug).toBe("none");
       const text = `${entry.install.command ?? ""}\n${entry.install.snippet ?? ""}\n${entry.install.uiSteps.join("\n")}`;
-      expect(text, entry.slug).toMatch(/JOBO_API_KEY|<your Jobo API key>|your Jobo API key/);
+      // A header beside a sign-in would keep the client from ever signing in.
+      if (entry.oauth !== "none") expect(text, entry.slug).not.toMatch(/JOBO_API_KEY|Jobo API key/);
+      else expect(text, entry.slug).toMatch(/JOBO_API_KEY|<your Jobo API key>|your Jobo API key/);
     }
   });
 
@@ -106,15 +106,15 @@ describe("src/data/mcp-clients.json", () => {
   it("is rejected when an entry names a server that is not there, or mixes up the two kinds of auth", () => {
     const servers = {
       "job-search": { name: "jobo-job-search", url: "https://jobs-mcp.jobo.world/mcp", auth: "oauth" as const },
-      developer: { name: "jobo-developer", url: "https://dev-mcp.jobo.world/mcp", auth: "api-key" as const },
+      developer: { name: "jobo-developer", url: "https://dev-mcp.jobo.world/mcp", auth: "either" as const },
     };
     const file = (entry: McpClient) => ({ serverUrl: servers["job-search"].url, serverName: "jobo-job-search", servers, clients: [entry] });
 
     expect(validateMcpClients(file(client({ server: "developer", oauth: "none" })))).toEqual([]);
     expect(validateMcpClients(file(client({ server: "job-search", oauth: "native" })))).toEqual([]);
     expect(validateMcpClients(file(client({ server: "analytics" }))).some((p) => p.includes('unknown server "analytics"'))).toBe(true);
-    expect(validateMcpClients(file(client({ server: "developer", oauth: "native" }))).some((p) => p.includes('oauth must be "none"'))).toBe(true);
-    expect(validateMcpClients(file(client({ server: "job-search", oauth: "none" }))).some((p) => p.includes('oauth must be "none"'))).toBe(true);
+    expect(validateMcpClients(file(client({ server: "developer", oauth: "native" })))).toEqual([]);
+    expect(validateMcpClients(file(client({ server: "job-search", oauth: "none" }))).some((p) => p.includes('oauth cannot be "none"'))).toBe(true);
     expect(
       validateMcpClients({ ...file(client({})), servers: { developer: { name: "", url: "http://x", auth: "password" } } }).filter((p) =>
         p.startsWith("servers.developer"),
@@ -136,7 +136,7 @@ describe("jobo mcp", () => {
     expect(flat).toContain(MCP_CLIENTS.serverUrl);
     expect(flat).toContain("no API key");
     expect(flat).toContain("https://dev-mcp.jobo.world/mcp");
-    expect(flat).toContain("your Jobo API key as a header");
+    expect(flat).toContain("on your Jobo sign-in or API key");
   });
 
   it.each(MCP_CLIENTS.clients.map((entry) => [entry.slug, entry] as const))(
@@ -161,9 +161,9 @@ describe("jobo mcp", () => {
       has(entry.verified);
       const server = serverOf(MCP_CLIENTS, entry);
       expect(text).toContain(`Server:     ${server.name} at ${server.url}`);
-      // The auth step is headed by what the server takes.
-      expect(text).toContain(server.auth === "api-key" ? "\nAPI key:\n" : "\nSign in:\n");
-      expect(text).not.toContain(server.auth === "api-key" ? "\nSign in:\n" : "\nAPI key:\n");
+      // The auth step is headed by what this client uses.
+      expect(text).toContain(entry.oauth === "none" ? "\nAPI key:\n" : "\nSign in:\n");
+      expect(text).not.toContain(entry.oauth === "none" ? "\nSign in:\n" : "\nAPI key:\n");
       expect(text).toContain("changes no files");
     },
   );
@@ -219,7 +219,12 @@ describe("jobo mcp", () => {
     const coding = harness();
     await coding.run("mcp", "claude-code");
     expect(coding.stdout()).toContain("Claude Code: connect the Jobo developer MCP server");
-    expect(coding.stdout()).toContain("Auth:       your Jobo API key, sent as a header; there is no sign-in");
+    expect(coding.stdout()).toContain("Auth:       OAuth in the client");
+    expect(coding.stdout()).toContain("claude mcp login jobo-developer");
+
+    const keyed = harness();
+    await keyed.run("mcp", "cursor");
+    expect(keyed.stdout()).toContain("Auth:       your Jobo API key, sent as a header; there is no sign-in");
 
     const assistant = harness();
     await assistant.run("mcp", "claude");

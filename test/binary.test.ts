@@ -167,12 +167,10 @@ describe("the built binary", () => {
   });
 
   it("mcp prints a client's setup offline", async () => {
-    // A coding agent gets the developer server, with the key read from the environment.
+    // Claude Code signs in to the developer server: the command carries no key.
     const result = await jobo(["mcp", "claude-code"]);
     expect(result.code).toBe(0);
-    expect(result.stdout).toContain(
-      'claude mcp add --transport http jobo-developer https://dev-mcp.jobo.world/mcp --header "Authorization: Bearer $JOBO_API_KEY"',
-    );
+    expect(result.stdout).toContain("  claude mcp add --transport http jobo-developer https://dev-mcp.jobo.world/mcp\n");
 
     // An assistant gets job search.
     const assistant = await jobo(["mcp", "claude"]);

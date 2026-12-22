@@ -21,7 +21,7 @@ export interface McpClient {
   server?: string;
   /** `http`: the client speaks Streamable HTTP itself. `stdio-bridge`: it needs `npx mcp-remote`. */
   transport: "http" | "stdio-bridge";
-  /** Who runs the OAuth sign-in. `none` for a server that takes an API key header instead. */
+  /** Who runs the OAuth sign-in. `none` when the entry sends an API key header instead. */
   oauth: "native" | "bridge" | "unsupported" | "none";
   install: {
     kind: "command" | "config-file" | "ui";
@@ -45,8 +45,8 @@ export interface McpClient {
 export interface McpServer {
   name: string;
   url: string;
-  /** `oauth`: sign in with a Jobo account. `api-key`: send a Jobo API key as a header. */
-  auth: "oauth" | "api-key";
+  /** `oauth`: sign in with a Jobo account. `either`: that, or a Jobo API key sent as a header. */
+  auth: "oauth" | "either";
 }
 
 export interface McpClientsFile {
@@ -67,7 +67,7 @@ const SERVERS: Record<string, { label: string; summary: string }> = {
   developer: {
     label: "developer",
     summary:
-      "for coding agents and IDEs. Looks up company ids, occupations and filter values and builds a checked search request while you write code. Takes your Jobo API key as a header; every tool is free.",
+      "for coding agents and IDEs. Looks up ids and filter values and builds checked requests while you write code, on your Jobo sign-in or API key. Signed in, it also fills your Managed Feed and manages your saved feeds. Free, except a fee for each new company you ask Jobo to add.",
   },
   [JOB_SEARCH]: {
     label: "job search",
@@ -110,7 +110,7 @@ export function validateMcpClients(file: unknown): string[] {
   for (const [key, server] of Object.entries(root.servers ?? {})) {
     if (typeof server?.name !== "string" || server.name === "") problems.push(`servers.${key}: name is required`);
     if (typeof server?.url !== "string" || !/^https:\/\//.test(server.url)) problems.push(`servers.${key}: url must be an https URL`);
-    if (server?.auth !== "oauth" && server?.auth !== "api-key") problems.push(`servers.${key}: auth must be "oauth" or "api-key"`);
+    if (server?.auth !== "oauth" && server?.auth !== "either") problems.push(`servers.${key}: auth must be "oauth" or "either"`);
   }
   if (!Array.isArray(root.clients) || root.clients.length === 0) return [...problems, "clients must be a non-empty array"];
 
@@ -119,8 +119,8 @@ export function validateMcpClients(file: unknown): string[] {
     const at = `clients[${client?.slug ?? "?"}]`;
     if (client?.server !== undefined && !(root.servers && client.server in root.servers)) {
       problems.push(`${at}: unknown server "${client.server}"`);
-    } else if (client && (serverOf(root as McpClientsFile, client).auth === "api-key") !== (client.oauth === "none")) {
-      problems.push(`${at}: oauth must be "none" for an API-key server, and only for one`);
+    } else if (client?.oauth === "none" && serverOf(root as McpClientsFile, client).auth === "oauth") {
+      problems.push(`${at}: oauth cannot be "none" for a server that only takes a sign-in`);
     }
     if (typeof client?.slug !== "string" || !/^[a-z0-9][a-z0-9-]*$/.test(client.slug)) problems.push(`${at}: slug must be lower-case kebab`);
     else if (seen.has(client.slug)) problems.push(`${at}: duplicate slug`);
@@ -203,7 +203,7 @@ export function renderClient(file: McpClientsFile, client: McpClient): string {
     if (files) out.push("", `Config file: ${files}`);
   }
 
-  if (client.signIn) out.push(...paragraph(server.auth === "api-key" ? "API key" : "Sign in", client.signIn));
+  if (client.signIn) out.push(...paragraph(client.oauth === "none" ? "API key" : "Sign in", client.signIn));
   if (client.verify) out.push(...paragraph("Check it worked", client.verify));
   if (client.notes?.length) {
     out.push("", "Notes:");

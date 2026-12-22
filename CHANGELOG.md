@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **`jobo mcp claude-code` and `jobo mcp codex` print the sign-in setup** of the developer MCP server: one
+  command and a browser sign-in, no API key to copy. Signed in, the server also fills your Managed Feed and
+  manages your saved feeds. The other coding agents and IDEs keep their API-key setup.
+
 ## 0.6.0
 
 Reading only the hiring signals that are new, without reading or paying for any twice.

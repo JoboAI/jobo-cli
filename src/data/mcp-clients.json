@@ -11,27 +11,29 @@
       "productUrl": "https://claude.com/product/claude-code",
       "docsUrl": "https://code.claude.com/docs/en/mcp",
       "transport": "http",
-      "oauth": "none",
+      "oauth": "native",
       "install": {
         "kind": "command",
-        "command": "claude mcp add --transport http jobo-developer https://dev-mcp.jobo.world/mcp --header \"Authorization: Bearer $JOBO_API_KEY\"",
+        "command": "claude mcp add --transport http jobo-developer https://dev-mcp.jobo.world/mcp",
         "path": "~/.claude.json",
         "projectPath": ".mcp.json",
         "language": "bash",
-        "snippet": "claude mcp add --transport http jobo-developer https://dev-mcp.jobo.world/mcp --header \"Authorization: Bearer $JOBO_API_KEY\"",
+        "snippet": "claude mcp add --transport http jobo-developer https://dev-mcp.jobo.world/mcp",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and export it as JOBO_API_KEY before you run the command: your shell fills it into the header, and Claude Code stores the header with the server. There is no sign-in, and three of the six tools work without a key.",
+      "signIn": "Run claude mcp login jobo-developer, or type /mcp in a session, choose jobo-developer and select Authenticate. Your browser opens the Jobo sign-in, where you approve what the server may do. There is no API key to copy.",
       "verify": "Run claude mcp list and check that jobo-developer shows as connected, or open /mcp inside a session to see the server and its tools.",
       "notes": [
         "The command adds the server for the current project only. Add --scope user to make it available in every project.",
-        "To share the server with a team, commit a .mcp.json entry with \"type\": \"http\", the URL and \"headers\": { \"Authorization\": \"Bearer ${JOBO_API_KEY}\" }. Claude Code expands the variable when it starts, so the key stays out of the file.",
-        "In PowerShell, write $env:JOBO_API_KEY in place of $JOBO_API_KEY."
+        "To share the server with a team, commit a .mcp.json entry with \"type\": \"http\" and the URL. Each person signs in with their own Jobo account.",
+        "In the Claude desktop app you can add it without a terminal: click Customize, open Connectors, select Add custom connector and enter https://dev-mcp.jobo.world/mcp. Then click Connect and sign in to Jobo.",
+        "An API key still works for the three find_ lookups: add --header \"Authorization: Bearer $JOBO_API_KEY\" to the command. The Managed Feed and saved-feed tools need the sign-in."
       ],
-      "verified": "2026-11-22",
+      "verified": "2026-12-22",
       "sources": [
         "https://code.claude.com/docs/en/mcp",
-        "https://code.claude.com/docs/en/mcp.md"
+        "https://code.claude.com/docs/en/mcp.md",
+        "https://claude.com/docs/connectors/custom/remote-mcp"
       ]
     },
     {
@@ -43,28 +45,30 @@
       "productUrl": "https://developers.openai.com/codex/cli",
       "docsUrl": "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
       "transport": "http",
-      "oauth": "none",
+      "oauth": "native",
       "install": {
         "kind": "command",
-        "command": "codex mcp add jobo-developer --url https://dev-mcp.jobo.world/mcp --bearer-token-env-var JOBO_API_KEY",
+        "command": "codex mcp add jobo-developer --url https://dev-mcp.jobo.world/mcp",
         "path": "~/.codex/config.toml",
         "projectPath": ".codex/config.toml",
         "language": "bash",
-        "snippet": "codex mcp add jobo-developer --url https://dev-mcp.jobo.world/mcp --bearer-token-env-var JOBO_API_KEY",
+        "snippet": "codex mcp add jobo-developer --url https://dev-mcp.jobo.world/mcp",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in the JOBO_API_KEY environment variable. Codex stores the variable's name, not the key, and sends its value as the bearer token on every request. There is no sign-in, and three of the six tools work without a key.",
+      "signIn": "Codex opens the Jobo sign-in in your browser when it adds the server. If it does not, run codex mcp login jobo-developer. Approve what the server may do and return to Codex. There is no API key to copy.",
       "verify": "Run codex mcp list, or type /mcp in the Codex TUI to see the active MCP servers.",
       "notes": [
-        "There is no codex mcp login step for this server.",
-        "The Codex CLI, IDE extension and desktop app share ~/.codex/config.toml, so one setup covers all three. JOBO_API_KEY has to be set in the environment each of them starts from.",
-        "The same entry by hand, in ~/.codex/config.toml: a [mcp_servers.jobo-developer] table with url = \"https://dev-mcp.jobo.world/mcp\" and bearer_token_env_var = \"JOBO_API_KEY\"."
+        "The Codex CLI, IDE extension and desktop app share ~/.codex/config.toml, so one setup covers all three.",
+        "In the ChatGPT desktop app you can add it without a terminal: open Settings, then MCP servers, and select Add server. Choose Streamable HTTP, enter https://dev-mcp.jobo.world/mcp and save. Select Restart, then Authenticate.",
+        "The same entry by hand, in ~/.codex/config.toml: a [mcp_servers.jobo-developer] table with url = \"https://dev-mcp.jobo.world/mcp\". Then run codex mcp login jobo-developer.",
+        "An API key still works for the three find_ lookups: add --bearer-token-env-var JOBO_API_KEY to the command. The Managed Feed and saved-feed tools need the sign-in."
       ],
-      "verified": "2026-11-22",
+      "verified": "2026-12-22",
       "sources": [
         "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
         "https://learn.chatgpt.com/docs/developer-commands?surface=cli",
-        "https://learn.chatgpt.com/codex/config-file/config-reference"
+        "https://learn.chatgpt.com/codex/config-file/config-reference",
+        "https://learn.chatgpt.com/docs/extend/mcp?surface=app"
       ]
     },
     {
@@ -86,7 +90,7 @@
         "snippet": "qwen mcp add --transport http jobo-developer https://dev-mcp.jobo.world/mcp --header \"Authorization: Bearer $JOBO_API_KEY\"",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and export it as JOBO_API_KEY before you run the command: your shell fills it into the header, and Qwen Code stores the header, key included, in its settings file. There is no sign-in, and three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and export it as JOBO_API_KEY before you run the command: your shell fills it into the header, and Qwen Code stores the header, key included, in its settings file. There is no sign-in, and the tools that describe filters and build requests work without a key.",
       "verify": "Run /mcp inside Qwen Code to see the server's status and tool list, or qwen mcp list from the shell.",
       "notes": [
         "The command writes to ~/.qwen/settings.json. With --scope project it writes .qwen/settings.json, which would then hold your key: do not commit it.",
@@ -117,7 +121,7 @@
         "snippet": "opencode mcp add jobo-developer --global --url https://dev-mcp.jobo.world/mcp --header 'Authorization=Bearer {env:JOBO_API_KEY}'",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in the JOBO_API_KEY environment variable. The single quotes keep {env:JOBO_API_KEY} as written, so OpenCode stores the reference and reads the variable each time it starts: the key is never written to the config. There is no sign-in, and three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in the JOBO_API_KEY environment variable. The single quotes keep {env:JOBO_API_KEY} as written, so OpenCode stores the reference and reads the variable each time it starts: the key is never written to the config. There is no sign-in, and the tools that describe filters and build requests work without a key.",
       "verify": "Run opencode mcp list and check that jobo-developer shows as connected.",
       "notes": [
         "Without --global the server is added to the current project's opencode.json.",
@@ -151,7 +155,7 @@
         "snippet": "extensions:\n  jobo-developer:\n    name: jobo-developer\n    type: streamable_http\n    uri: https://dev-mcp.jobo.world/mcp\n    headers:\n      Authorization: Bearer <your Jobo API key>\n    enabled: true\n    timeout: 300",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key>. Goose's documentation shows no way to read a header from an environment variable, so the key sits in the config file: keep that file out of version control. There is no sign-in, and three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key>. Goose's documentation shows no way to read a header from an environment variable, so the key sits in the config file: keep that file out of version control. There is no sign-in, and the tools that describe filters and build requests work without a key.",
       "verify": "Check that the extension is listed and enabled under goose configure → Toggle Extensions, or in the Extensions list in goose Desktop.",
       "notes": [
         "The endpoint key is uri, not url, and the type is streamable_http."
@@ -182,7 +186,7 @@
         "snippet": "{\n  \"amp.mcpServers\": {\n    \"jobo-developer\": {\n      \"url\": \"https://dev-mcp.jobo.world/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${JOBO_API_KEY}\"\n      }\n    }\n  }\n}",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in the JOBO_API_KEY environment variable. Amp expands ${JOBO_API_KEY} in the header when it starts, so the key stays out of the file. There is no sign-in, and three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in the JOBO_API_KEY environment variable. Amp expands ${JOBO_API_KEY} in the header when it starts, so the key stays out of the file. There is no sign-in, and the tools that describe filters and build requests work without a key.",
       "verify": "Run amp mcp doctor to see the server's status.",
       "notes": [
         "In an existing settings.json, add only the jobo-developer entry under amp.mcpServers.",
@@ -218,7 +222,7 @@
           "Start the server from the MCP servers page if it is not already running."
         ]
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key>. Warp's documentation shows no way to read a header from an environment variable, so the key is part of what you paste. There is no sign-in, and three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key>. Warp's documentation shows no way to read a header from an environment variable, so the key is part of what you paste. There is no sign-in, and the tools that describe filters and build requests work without a key.",
       "verify": "On the MCP servers page the server shows as running, with its list of tools. Use View Logs on the server's row if it fails.",
       "notes": [
         "This applies to agents running locally in the Warp app.",
@@ -250,7 +254,7 @@
         "snippet": "gemini mcp add --transport http --scope user --header \"Authorization: Bearer $JOBO_API_KEY\" jobo-developer https://dev-mcp.jobo.world/mcp",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and export it as JOBO_API_KEY before you run the command: your shell fills it into the header, and Gemini CLI stores the header, key included, in its settings file. There is no sign-in, and three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and export it as JOBO_API_KEY before you run the command: your shell fills it into the header, and Gemini CLI stores the header, key included, in its settings file. There is no sign-in, and the tools that describe filters and build requests work without a key.",
       "verify": "Run /mcp in the CLI to see the server as connected with its tools, or gemini mcp list from the shell.",
       "notes": [
         "--scope user writes ~/.gemini/settings.json. Without it the server is added to the current project's .gemini/settings.json, which would then hold your key: do not commit it.",
@@ -280,7 +284,7 @@
         "snippet": "export AUTH_HEADER=\"Bearer $JOBO_API_KEY\"\nauggie mcp add jobo-developer --command npx --args '-y mcp-remote https://dev-mcp.jobo.world/mcp --header Authorization:${AUTH_HEADER}'",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and export it as JOBO_API_KEY. The first line builds the header value in AUTH_HEADER; the single quotes on the second keep ${AUTH_HEADER} as written, so the mcp-remote bridge reads it from the environment each time it starts. Put the export in your shell profile, so it is set whenever Auggie runs. No browser sign-in opens, and three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and export it as JOBO_API_KEY. The first line builds the header value in AUTH_HEADER; the single quotes on the second keep ${AUTH_HEADER} as written, so the mcp-remote bridge reads it from the environment each time it starts. Put the export in your shell profile, so it is set whenever Auggie runs. No browser sign-in opens, and the tools that describe filters and build requests work without a key.",
       "verify": "Run /mcp inside an Auggie session to see the status of configured servers, or auggie mcp list from the shell.",
       "notes": [
         "The command saves to ~/.augment/settings.json. Pass --project to write .augment/settings.json instead.",
@@ -317,7 +321,7 @@
         "snippet": "claude mcp add --transport http -s user jobo-developer https://dev-mcp.jobo.world/mcp --header \"Authorization: Bearer $JOBO_API_KEY\"",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and export it as JOBO_API_KEY before you run the command: your shell fills it into the header, and Claude Code stores the header with the server. There is no sign-in, and three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and export it as JOBO_API_KEY before you run the command: your shell fills it into the header, and Claude Code stores the header with the server. There is no sign-in, and the tools that describe filters and build requests work without a key.",
       "verify": "Click the plug icon in the composer, or run /mcp-status, and refresh the status.",
       "notes": [
         "Conductor has no MCP configuration of its own. Claude Code sessions use Claude Code's servers and Codex sessions use Codex's, so for Codex sessions follow the Codex setup instead.",
@@ -350,7 +354,7 @@
         "snippet": "{\n  \"mcpServers\": {\n    \"jobo-developer\": {\n      \"type\": \"streamableHttp\",\n      \"url\": \"https://dev-mcp.jobo.world/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <your Jobo API key>\"\n      },\n      \"disabled\": false,\n      \"autoApprove\": []\n    }\n  }\n}",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key>. Cline's documentation shows no way to read a header from an environment variable, so the key sits in this settings file. There is no sign-in, and three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key>. Cline's documentation shows no way to read a header from an environment variable, so the key sits in this settings file. There is no sign-in, and the tools that describe filters and build requests work without a key.",
       "verify": "Open MCP Servers in Cline and confirm jobo-developer is enabled and its tools are listed.",
       "notes": [
         "Keep \"type\": \"streamableHttp\". Without it Cline falls back to the legacy SSE transport, which this server does not offer.",
@@ -385,7 +389,7 @@
         "snippet": "{\n  \"mcpServers\": {\n    \"jobo-developer\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"mcp-remote\",\n        \"https://dev-mcp.jobo.world/mcp\",\n        \"--header\",\n        \"Authorization:${AUTH_HEADER}\"\n      ],\n      \"env\": {\n        \"AUTH_HEADER\": \"Bearer <your Jobo API key>\"\n      }\n    }\n  }\n}",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key> in the env block. The bridge sends it as the Authorization header on every request, and no browser sign-in opens. The header is written with no space after the colon and its value lives in env, because some clients do not escape spaces in args. Three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key> in the env block. The bridge sends it as the Authorization header on every request, and no browser sign-in opens. The header is written with no space after the colon and its value lives in env, because some clients do not escape spaces in args. The tools that describe filters and build requests work without a key.",
       "verify": "Open the MCP view in Roo Code and confirm jobo-developer is listed, enabled, and shows its tools.",
       "notes": [
         "Open the global file from Roo Code's MCP view with Edit Global MCP. Edit Project MCP opens .roo/mcp.json.",
@@ -423,7 +427,7 @@
           "Save the server."
         ]
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and use it in the Authorization header you add under Headers - optional. Amazon Q opens no browser authorization for this server. Three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and use it in the Authorization header you add under Headers - optional. Amazon Q opens no browser authorization for this server. The tools that describe filters and build requests work without a key.",
       "verify": "The server appears in the MCP servers panel with its tools.",
       "notes": [
         "This is the IDE setup. The documentation for the Amazon Q CLI's mcp.json shows no headers field for an HTTP server, so the CLI is not covered here.",
@@ -460,7 +464,7 @@
         "snippet": "{\n  \"zencoder.mcpServers\": {\n    \"jobo-developer\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"mcp-remote\",\n        \"https://dev-mcp.jobo.world/mcp\",\n        \"--header\",\n        \"Authorization:${AUTH_HEADER}\"\n      ],\n      \"env\": {\n        \"AUTH_HEADER\": \"Bearer <your Jobo API key>\"\n      }\n    }\n  }\n}",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key> in the env block. The bridge sends it as the Authorization header on every request, and no browser sign-in opens. The header is written with no space after the colon and its value lives in env, because some clients do not escape spaces in args. Three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key> in the env block. The bridge sends it as the Authorization header on every request, and no browser sign-in opens. The header is written with no space after the colon and its value lives in env, because some clients do not escape spaces in args. The tools that describe filters and build requests work without a key.",
       "verify": "Open Agent Tools in Zencoder and confirm jobo-developer and its tools appear.",
       "notes": [
         "In an existing settings.json, add only the zencoder.mcpServers key.",
@@ -498,7 +502,7 @@
           "Set the server level to global or the current project, click OK, then Apply."
         ]
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key> in the env block. The bridge sends it as the Authorization header on every request, and no browser sign-in opens. The header is written with no space after the colon and its value lives in env, because some clients do not escape spaces in args. Three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key> in the env block. The bridge sends it as the Authorization header on every request, and no browser sign-in opens. The header is written with no space after the colon and its value lives in env, because some clients do not escape spaces in args. The tools that describe filters and build requests work without a key.",
       "verify": "In the MCP settings table, check the Status column, and click the status icon to review the tools the server provides.",
       "notes": [
         "npx must be on the PATH the IDE sees.",
@@ -529,7 +533,7 @@
         "snippet": "{\n  \"mcpServers\": {\n    \"jobo-developer\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"mcp-remote\",\n        \"https://dev-mcp.jobo.world/mcp\",\n        \"--header\",\n        \"Authorization:${AUTH_HEADER}\"\n      ],\n      \"env\": {\n        \"AUTH_HEADER\": \"Bearer <your Jobo API key>\"\n      },\n      \"transport\": \"stdio\"\n    }\n  }\n}",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key> in the env block. The bridge sends it as the Authorization header on every request, and no browser sign-in opens. The header is written with no space after the colon and its value lives in env, because some clients do not escape spaces in args. Three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key> in the env block. The bridge sends it as the Authorization header on every request, and no browser sign-in opens. The header is written with no space after the colon and its value lives in env, because some clients do not escape spaces in args. The tools that describe filters and build requests work without a key.",
       "verify": "Run acli rovodev run, then /mcp, and confirm jobo-developer is listed as enabled with its tools.",
       "notes": [
         "acli rovodev mcp opens the file in your editor.",
@@ -562,7 +566,7 @@
         "snippet": "mcp add jobo-developer --type http --url \"https://dev-mcp.jobo.world/mcp\" --header Authorization \"Bearer $JOBO_API_KEY\" --sessionless true",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in the JOBO_API_KEY environment variable. crushrc is a shell file, so Crush expands $JOBO_API_KEY when it starts and the key stays out of the file. There is no sign-in, and three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in the JOBO_API_KEY environment variable. crushrc is a shell file, so Crush expands $JOBO_API_KEY when it starts and the key stays out of the file. There is no sign-in, and the tools that describe filters and build requests work without a key.",
       "verify": "Start crush and confirm jobo-developer appears as connected. crush logs shows connection errors if it does not.",
       "notes": [
         "crushrc is a shell-style file, not JSON. Add the line as it is.",
@@ -594,7 +598,7 @@
         "snippet": "{\n  \"mcpServers\": {\n    \"jobo-developer\": {\n      \"url\": \"https://dev-mcp.jobo.world/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${env:JOBO_API_KEY}\"\n      }\n    }\n  }\n}",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in the JOBO_API_KEY environment variable. Set it in your shell profile or the system environment and restart Cursor: it resolves ${env:JOBO_API_KEY} when it loads the config, so the key stays out of the file. There is no sign-in, and three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in the JOBO_API_KEY environment variable. Set it in your shell profile or the system environment and restart Cursor: it resolves ${env:JOBO_API_KEY} when it loads the config, so the key stays out of the file. There is no sign-in, and the tools that describe filters and build requests work without a key.",
       "verify": "Open Customize in the Cursor sidebar and check that jobo-developer is listed and switched on. If it is not, open the Output panel and pick MCP Logs.",
       "notes": [
         "A remote entry needs only url and headers. No type field is required.",
@@ -625,7 +629,7 @@
         "snippet": "{\n  \"mcpServers\": {\n    \"jobo-developer\": {\n      \"type\": \"http\",\n      \"url\": \"https://dev-mcp.jobo.world/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${JOBO_API_KEY}\"\n      },\n      \"tools\": [\n        \"*\"\n      ]\n    }\n  }\n}",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in the JOBO_API_KEY environment variable. Set it in the environment VS Code starts from. VS Code expands ${JOBO_API_KEY} in the header, so the key stays out of the file. Keep the braces: a bare $JOBO_API_KEY is sent as text. There is no sign-in, and three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in the JOBO_API_KEY environment variable. Set it in the environment VS Code starts from. VS Code expands ${JOBO_API_KEY} in the header, so the key stays out of the file. Keep the braces: a bare $JOBO_API_KEY is sent as text. There is no sign-in, and the tools that describe filters and build requests work without a key.",
       "verify": "Ask Copilot which filters the Jobo job search takes and expand the tool call in the conversation to confirm it came from jobo-developer.",
       "notes": [
         "The older .vscode/mcp.json format, with a top-level servers key, belongs to VS Code's Local harness. The documentation marks it as deprecated and due for removal in February 2027.",
@@ -690,7 +694,7 @@
         "snippet": "{\n  \"mcpServers\": {\n    \"jobo-developer\": {\n      \"url\": \"https://dev-mcp.jobo.world/mcp\",\n      \"transport\": \"http\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <your Jobo API key>\"\n      }\n    }\n  }\n}",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key>. The key sits in the file, so use the user-level file, or .devin/mcp_config.local.json in a project, which stays out of version control. Never put it in the shared .devin/mcp_config.json. There is no sign-in, and three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key>. The key sits in the file, so use the user-level file, or .devin/mcp_config.local.json in a project, which stays out of version control. Never put it in the shared .devin/mcp_config.json. There is no sign-in, and the tools that describe filters and build requests work without a key.",
       "verify": "Customize → MCPs lists jobo-developer as enabled.",
       "notes": [
         "Windsurf has been renamed Devin Desktop. The file above is the location its current documentation gives.",
@@ -723,7 +727,7 @@
         "snippet": "{\n  \"mcpServers\": {\n    \"jobo-developer\": {\n      \"url\": \"https://dev-mcp.jobo.world/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer ${JOBO_API_KEY}\"\n      }\n    }\n  }\n}",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in the JOBO_API_KEY environment variable. Set it in the environment Kiro starts from, and add JOBO_API_KEY to the Mcp Approved Env Vars setting: Kiro only expands the variables on that list and warns about any other. There is no sign-in, and three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in the JOBO_API_KEY environment variable. Set it in the environment Kiro starts from, and add JOBO_API_KEY to the Mcp Approved Env Vars setting: Kiro only expands the variables on that list and warns about any other. There is no sign-in, and the tools that describe filters and build requests work without a key.",
       "verify": "Check the MCP servers tab in the Kiro panel to confirm jobo-developer is connected.",
       "notes": [
         "MCP support must be switched on: open Settings, search for MCP and enable it.",
@@ -754,7 +758,7 @@
         "snippet": "{\n  \"context_servers\": {\n    \"jobo-developer\": {\n      \"url\": \"https://dev-mcp.jobo.world/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer <your Jobo API key>\"\n      }\n    }\n  }\n}",
         "uiSteps": []
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key>. With an Authorization header on the entry, Zed connects without prompting you to authenticate. Zed's documentation shows no way to read the header from an environment variable, so the key sits in your settings file. There is no sign-in, and three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key>. With an Authorization header on the entry, Zed connects without prompting you to authenticate. Zed's documentation shows no way to read the header from an environment variable, so the key sits in your settings file. There is no sign-in, and the tools that describe filters and build requests work without a key.",
       "verify": "Open Settings → AI → MCP Servers. The indicator next to jobo-developer is green when the server is active.",
       "notes": [
         "Open the file with the zed: open settings file action.",
@@ -789,7 +793,7 @@
           "Set the server level to global or the current project, click OK, then Apply."
         ]
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key> in the env block. The bridge sends it as the Authorization header on every request, and no browser sign-in opens. The header is written with no space after the colon and its value lives in env, because some clients do not escape spaces in args. Three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key> in the env block. The bridge sends it as the Authorization header on every request, and no browser sign-in opens. The header is written with no space after the colon and its value lives in env, because some clients do not escape spaces in args. The tools that describe filters and build requests work without a key.",
       "verify": "On the same settings page, the Status column shows the connection state. Click its icon to review the list of tools.",
       "notes": [
         "Junie has its own MCP settings, under Settings → Tools → Junie → MCP Settings, and takes the same mcpServers entry.",
@@ -828,7 +832,7 @@
           "Paste the JSON below and click Confirm."
         ]
       },
-      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key> in the env block. The bridge sends it as the Authorization header on every request, and no browser sign-in opens. The header is written with no space after the colon and its value lives in env, because some clients do not escape spaces in args. Three of the six tools work without a key.",
+      "signIn": "Create an API key at https://enterprise.jobo.world/api-keys and put it in place of <your Jobo API key> in the env block. The bridge sends it as the Authorization header on every request, and no browser sign-in opens. The header is written with no space after the colon and its value lives in env, because some clients do not escape spaces in args. The tools that describe filters and build requests work without a key.",
       "verify": "The server appears in the MCP server list under Settings → MCP, and its tools can be selected for an agent.",
       "notes": [
         "For a project-level server, turn on Project MCP under Settings → MCP and put the same JSON in .trae/mcp.json.",
@@ -970,7 +974,7 @@
     "developer": {
       "name": "jobo-developer",
       "url": "https://dev-mcp.jobo.world/mcp",
-      "auth": "api-key"
+      "auth": "either"
     }
   }
 }
