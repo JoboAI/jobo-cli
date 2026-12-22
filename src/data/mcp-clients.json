@@ -663,7 +663,7 @@
         "snippet": "{\n  \"servers\": {\n    \"jobo-job-search\": {\n      \"url\": \"https://jobs-mcp.jobo.world/mcp\"\n    }\n  }\n}",
         "uiSteps": []
       },
-      "signIn": "The server connects and lists its tools before you sign in, and asks for sign-in the first time a tool is called. When it does, open the .mcp.json file in Visual Studio and select Authentication Required in the CodeLens above the server entry, then complete the Jobo sign-in in the browser.",
+      "signIn": "The server asks for sign-in when Visual Studio connects to it. Open the .mcp.json file in Visual Studio and select Authentication Required in the CodeLens above the server entry, then complete the Jobo sign-in in the browser.",
       "verify": "In the Copilot chat pane, choose Agent mode and open Tools. The jobo-job-search tools are listed there; they are off by default and must be ticked before use.",
       "notes": [
         "Requires Visual Studio 2026, or Visual Studio 2022 version 17.14 or later.",
@@ -908,10 +908,10 @@
           "Open Connectors at claude.ai/customize/connectors.",
           "Select Add, then Add custom connector.",
           "Enter a name and the server URL below, then click Continue.",
-          "Keep the detected authentication options and click Add."
+          "Keep the detected sign-in method, OAuth, and click Add."
         ]
       },
-      "signIn": "Claude asks for sign-in the first time it uses a Jobo tool: a Connect card appears in the conversation. Click Connect and complete the Jobo sign-in in the popup, and Claude retries the call. If the connector's entry under Connectors shows a Connect button, clicking it signs you in ahead of time.",
+      "signIn": "Click Connect on the connector's entry under Connectors and complete the Jobo sign-in in the popup. If you added the connector before 22 December 2026 and it says it needs no sign-in, remove it and add it again.",
       "verify": "In a chat, click + and check the connector is switched on under Connectors.",
       "notes": [
         "Custom connectors are available on every plan. The Free plan allows one.",
@@ -951,7 +951,7 @@
           "Tick the checkbox acknowledging that custom connectors can introduce risks, then select Add."
         ]
       },
-      "signIn": "Select the connector's card on the Plugins page and complete the Jobo sign-in in the browser. The server lists its tools before you sign in, so the connector can look ready before you have.",
+      "signIn": "Select the connector's card on the Plugins page and complete the Jobo sign-in in the browser.",
       "verify": "The connector is listed on the Plugins page without an error tag.",
       "notes": [
         "In the Mac app the path is Add custom, then Connector, then Add MCP connector.",
