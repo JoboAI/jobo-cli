@@ -22,19 +22,18 @@ import {
   EMPLOYMENT_TYPES,
   EXPERIENCE_LEVELS,
   JOB_FEED_FILTER_KEYS,
-  JOB_SEARCH_FILTERS,
   LANGUAGE_CODES,
   WORK_MODELS,
   type FilterDescriptor,
   type FilterOptionsFacet,
   type JobFeedFilterKey,
   type JobFeedParams,
-  type JobSearchFilters,
   type LocationSuggestion,
 } from "@jobo-ai/connector-core";
 
 import { list, str, type Completer, type OptionSpec, type OptionSpecs, type ParsedValues } from "./args";
 import { UsageError } from "./errors";
+import { JOB_SEARCH_FILTERS, type JobSearchFilters } from "./search-contract";
 
 export const flagName = (key: string): string => key.replace(/_/g, "-");
 
@@ -224,6 +223,7 @@ const SEARCH_HELP: Record<string, string> = {
   exclude_industries: "Leave out jobs at companies in any of these industries.",
   company_categories: "Only jobs at companies with these business models, e.g. b2b, saas, marketplace.",
   exclude_company_categories: "Leave out jobs at companies with any of these business models, e.g. agency.",
+  company_is_agency: "false leaves out jobs posted by recruitment and staffing agencies; true returns only theirs.",
   job_categories: "Only jobs in these occupation categories, e.g. Healthcare. Case does not matter.",
   exclude_job_categories: "Leave out jobs in these occupation categories.",
   job_subcategories: "Only jobs in these occupation subcategories, e.g. Nursing. Case does not matter.",

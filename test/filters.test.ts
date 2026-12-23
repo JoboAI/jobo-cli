@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { JOB_FEED_FILTER_KEYS, JOB_SEARCH_FILTERS } from "@jobo-ai/connector-core";
+import { JOB_FEED_FILTER_KEYS } from "@jobo-ai/connector-core";
 import { describe, expect, it } from "vitest";
 
 import { feedCommand } from "../src/commands/feed";
@@ -17,6 +17,7 @@ import {
   placeName,
 } from "../src/filters";
 import { LIVE_KEY, harness, json, searchPage } from "./helpers";
+import { JOB_SEARCH_FILTERS } from "../src/search-contract";
 
 const empty = () => json(200, searchPage([], { total: 0, page: 1, page_size: 10, total_pages: 0 }));
 
@@ -53,6 +54,7 @@ const SEARCH_SAMPLES: Record<string, { argv: string[]; body: Record<string, unkn
     argv: ["--exclude-company-categories", "agency"],
     body: { company_categories: { exclude: ["agency"] } },
   },
+  company_is_agency: { argv: ["--company-is-agency", "false"], body: { company_is_agency: false } },
   job_categories: { argv: ["--job-categories", "Healthcare"], body: { job_categories: { include: ["Healthcare"] } } },
   exclude_job_categories: {
     argv: ["--exclude-job-categories", "Healthcare"],

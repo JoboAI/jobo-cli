@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+
+- **`jobo search --company-is-agency false`** leaves out jobs posted by recruitment and staffing agencies;
+  `true` returns only theirs. `jobo feed` already had it.
+
 ### Changed
 
 - **`jobo mcp claude-code` and `jobo mcp codex` print the sign-in setup** of the developer MCP server: one

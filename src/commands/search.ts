@@ -1,6 +1,5 @@
 import {
   INCLUDE_FIELDS,
-  toJobSearchBody,
   type Job,
   type JobSearchResponse,
   type SearchWarning,
@@ -12,6 +11,7 @@ import { LIST_HINT, parseSearchFilters, searchFilterOptions, unmatchedValueHint 
 import { JOB_CSV_COLUMNS, JOB_TABLE_COLUMNS } from "../jobs";
 import { emitRecords, openSink, resolveFormat } from "../output";
 import { formatNumber, note, openSession, reportUsage } from "../session";
+import { toJobSearchBody } from "../search-contract";
 
 /** Smaller than the API's default of 25: every job on the page is billed. */
 export const DEFAULT_PAGE_SIZE = 10;
