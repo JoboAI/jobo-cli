@@ -67,7 +67,7 @@ const SERVERS: Record<string, { label: string; summary: string }> = {
   developer: {
     label: "developer",
     summary:
-      "for coding agents and IDEs. Looks up ids and filter values and builds checked requests while you write code, on your Jobo sign-in or API key. Signed in, it also fills your Managed Feed and manages your saved feeds. Free, except a fee for each new company you ask Jobo to add.",
+      "for coding agents and IDEs. Looks up ids and filter values and builds checked requests while you write code, on your Jobo sign-in or API key. Signed in, it also fills your Managed Feed and manages your saved feeds. Free.",
   },
   [JOB_SEARCH]: {
     label: "job search",

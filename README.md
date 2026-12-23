@@ -435,8 +435,7 @@ Jobo runs two hosted MCP servers, and `jobo mcp` prints how to add the right one
 - **Developer server** (`https://dev-mcp.jobo.world/mcp`), for coding agents and IDEs. It looks up company
   ids, occupations and filter values and builds checked requests while you write code. Sign in with your
   Jobo account and it also adds companies to your Managed Feed and manages your saved feeds. An API key sent
-  as a header, the same `JOBO_API_KEY` this CLI reads, runs the lookups only. The tools are free, except
-  that each new company you ask Jobo to add costs a fee once it is added.
+  as a header, the same `JOBO_API_KEY` this CLI reads, runs the lookups only. The tools are free.
 - **Job search server** (`https://jobs-mcp.jobo.world/mcp`), for AI assistants. It gives the same search
   as this CLI without a terminal. It signs you in with your Jobo account through OAuth, so there is no API
   key to paste, and its searches bill like `jobo search`.
