@@ -93,7 +93,7 @@ export const occupationsCommand: CommandDef = {
   usage: ["", "<query>"],
   description:
     "Runs GET /api/occupations: categories, subcategories and occupations in one response. A category name goes in --job-categories, a subcategory name in --job-subcategories and an occupation id in --occupation-ids. " +
-    "Filter on occupation ids, not names: names can change between releases. Free; not available with a sandbox key. " +
+    "Filter on occupation ids, not names: names can change between releases. Free. " +
     "It is a large list, so pass a query to find one role: every word must appear in the occupation's name. `jobo filters occupations <query>` runs the same search and adds live job counts.",
   output: true,
   notFound: "Occupations are not published in this environment.",

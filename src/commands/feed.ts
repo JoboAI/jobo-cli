@@ -303,7 +303,7 @@ export const feedCommand: CommandDef = {
     "Cursors do not expire. A cursor keeps the filters and batch size it was created with; filters given alongside one are ignored. " +
     "The wallet must cover a full batch before each request runs (3,000 credits for a batch of 1,000 with no plan), so use a smaller --batch-size on a low balance.\n\n" +
     "The feed's filters are its own: plural, structured, and with no text query. A flag in the singular works too (--work-model for --work-models), and a fixed value in any case. " +
-    `Not available with a sandbox key. Build a filter set interactively at ${URLS.feedBuilder} and pass it with --body.`,
+    `Build a filter set interactively at ${URLS.feedBuilder} and pass it with --body.`,
   options: {
     ...feedFilterOptions(),
     max: {

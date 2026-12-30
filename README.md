@@ -60,8 +60,8 @@ Which key a command uses, first match wins:
 2. the `JOBO_API_KEY` environment variable
 3. the saved key
 
-Live keys start with `jbe_live_`. A sandbox key (`jbe_test_`) is free and returns fictional jobs in the
-real response shape; it serves `search`, `job` and `company` only (not `signals`).
+Live keys start with `jbe_live_`. Sandbox keys (`jbe_test_…`) have been
+retired and no longer work.
 
 ## What it costs
 
@@ -180,7 +180,7 @@ jobo job a1b2c3d4-e5f6-7890-abcd-ef1234567890
 ### `jobo feed`
 
 `POST /api/jobs/feed`, cursor-walked, written as JSONL (one job per line). Billed per new job, so it
-needs `--max N` or `--all`. Not available with a sandbox key.
+needs `--max N` or `--all`.
 
 ```bash
 jobo feed --max 500 --sources greenhouse,lever --work-models remote > jobs.jsonl
@@ -229,8 +229,7 @@ jobo feed --max 200 --body @feed.json --cursor-file feed.cursor -o jobs.jsonl --
 
 ### `jobo expired`
 
-Ids of jobs that left the employer's career site, to close them in your own store. Free. Not available
-with a sandbox key.
+Ids of jobs that left the employer's career site, to close them in your own store. Free.
 
 ```bash
 jobo expired --since 24h --jsonl
@@ -246,7 +245,7 @@ continue from on stderr. `--all` is still accepted; it is now the default.
 
 [Hiring signals](https://jobo.world/docs/guides/hiring-signals): one event at one company, detected
 from its job postings. A hiring surge, a first job in a country, a leadership search, a new technology,
-a slowdown. Not available with a sandbox key.
+a slowdown.
 
 ```bash
 jobo signals --types hiring_surge,new_country --countries US --min-strength 70
@@ -337,7 +336,6 @@ feed: --locations country=Germany,region=Berlin,city=Berlin
 
 The last column is the value `jobo feed --locations` takes; with `--json` it is each record's
 `feed_location`. The place name is what `jobo search --location` takes. `--limit N` (1–10, default 5).
-Not available with a sandbox key.
 
 ### `jobo geocode <location>`
 
@@ -346,8 +344,7 @@ jobo geocode "San Francisco, CA"
 ```
 
 Coordinates and normalized city, region and country names. **$0.001 per lookup**, charged whether or not
-the place resolves; an unresolved place prints `succeeded: false` and exits 1. Not available with a
-sandbox key.
+the place resolves; an unresolved place prints `succeeded: false` and exits 1.
 
 ### `jobo filters` and `jobo occupations`
 
@@ -364,7 +361,7 @@ Facets: `sources`, `industries`, `skills`, `company_categories`, `job_categories
 (1–250, default 50; also `--max`). The `value` column is what the matching search flag takes; for
 occupations that is the occupation id. A query narrows a facet by the start of its values, except for
 occupations, where every word must appear in the occupation's name. `jobo occupations` prints the whole
-taxonomy, or the occupations a query matches. All free; none are available with a sandbox key.
+taxonomy, or the occupations a query matches. All free.
 
 ### `jobo usage`
 
@@ -408,7 +405,7 @@ clean; `--quiet` silences everything on stderr but errors.
 | 3 | No API key, a malformed one, or one the API rejected |
 | 4 | Insufficient credits (`402`) |
 | 5 | Rate limited (`429`) after retries |
-| 6 | Not found, or not available with a sandbox key |
+| 6 | Not found |
 | 7 | The API could not be reached, or kept failing after retries |
 | 8 | The feed cursor cannot be continued: start a new scan |
 

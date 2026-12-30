@@ -63,7 +63,7 @@ export const locationsCommand: CommandDef = {
   description:
     "Places whose name starts with the query, with the city, region and country names exactly as the job index stores them. " +
     "Each match comes with the `jobo feed --locations` value for it, ready to paste (country=…,region=…,city=…); the place name itself is what `jobo search --location` takes. " +
-    "Free and never billed, unlike `jobo geocode`, which resolves one place to coordinates for $0.001 a lookup. Not available with a sandbox key.",
+    "Free and never billed, unlike `jobo geocode`, which resolves one place to coordinates for $0.001 a lookup.",
   options: {
     limit: {
       type: "string",

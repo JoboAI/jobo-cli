@@ -22,8 +22,7 @@ browser on the same machine, so in a non-interactive shell it only times out. Ke
 https://enterprise.jobo.world/api-keys. Never print a key, and do not put one in a command you show
 the user: use the saved key or the environment variable.
 
-A sandbox key (`jbe_test_…`) is free and returns fictional jobs. It only serves `search`, `job` and
-`company`; every other command, `signals` included, answers "not available with a sandbox key" (exit 6).
+Sandbox keys (`jbe_test_…`) have been retired and no longer work.
 
 ## Cost rules
 

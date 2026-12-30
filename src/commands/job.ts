@@ -28,7 +28,7 @@ export const jobCommand: CommandDef = {
     "Runs GET /api/jobs/{id}: the full listing, description included. Never billed; it counts toward the JobSearch rate limit.",
   output: true,
   notFound:
-    "No job has that id. Ids come from `jobo search` or `jobo feed`; a live id is unknown to a sandbox key and the other way round.",
+    "No job has that id. Ids come from `jobo search` or `jobo feed`.",
   examples: ["jobo job a1b2c3d4-e5f6-7890-abcd-ef1234567890", "jobo job a1b2c3d4-e5f6-7890-abcd-ef1234567890 --fields title,apply_url --json"],
   run,
 };

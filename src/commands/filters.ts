@@ -169,7 +169,7 @@ export const filtersCommand: CommandDef = {
     `With a facet: the values of one open vocabulary with live job counts, optionally narrowed by a query. Facets: ${FILTER_FACETS.join(", ")}. ` +
     "A facet may be written as its flag is (job-categories for job_categories). " +
     "The `value` column is what the matching search flag takes; for occupations that is the occupation id, shown with its name and parent subcategory. " +
-    "Never billed. Not available with a sandbox key.",
+    "Never billed.",
   options: {
     limit: {
       type: "string",

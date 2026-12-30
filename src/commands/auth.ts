@@ -133,7 +133,7 @@ export const authCommand: CommandDef = {
     "The key's shape is checked first, then the key itself with one call that is never billed. " +
     "To sign in with your browser and have the key saved for you, run `jobo login`.\n\n" +
     "Which key a command uses: --api-key, then the JOBO_API_KEY environment variable, then the saved key. " +
-    `Live keys start with jbe_live_, sandbox keys (free, fictional data) with jbe_test_. Create one at ${URLS.apiKeys}; new accounts sign up at ${URLS.register}.`,
+    `Keys start with jbe_live_. Create one at ${URLS.apiKeys}; new accounts sign up at ${URLS.register}.`,
   options: {
     show: {
       type: "boolean",

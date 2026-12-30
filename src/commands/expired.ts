@@ -90,7 +90,7 @@ export const expiredCommand: CommandDef = {
   description:
     "Runs GET /api/jobs/expired: ids of jobs that stopped appearing on the employer's career site, so you can close them in your own store. " +
     `Free; it counts toward the JobFeed rate limit. The window starts 24 hours ago unless --since says otherwise, and reaches back at most ${MAX_WINDOW_DAYS} days: an earlier --since is refused before anything is sent. ` +
-    `Every page is walked, so the list holds every id in the window; --limit N stops early and prints the cursor to continue from. Not available with a sandbox key.`,
+    `Every page is walked, so the list holds every id in the window; --limit N stops early and prints the cursor to continue from.`,
   options: {
     since: {
       type: "string",

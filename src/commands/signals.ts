@@ -517,7 +517,7 @@ export const signalsCommand: CommandDef = {
     "Every filter is optional, and they combine with AND; a list matches any of its values, and no value may contain a comma. " +
     "The focus filters (--functions, --roles, --seniority, --technologies, --skills, --technology-categories, --job-countries, --job-regions, --job-cities) say what a signal must be about: " +
     "a signal is returned when it agrees with each focus filter its type carries and its type carries at least one of those set, so a hiring_slowdown never matches one. " +
-    "Pages run newest detection day first unless --sort created_asc says otherwise. More signal types may be added; an unknown type is shown with its name. Not available with a sandbox key.",
+    "Pages run newest detection day first unless --sort created_asc says otherwise. More signal types may be added; an unknown type is shown with its name.",
   options: {
     ...signalFilterOptions(),
     "company-id": {
